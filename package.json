@@ -1,0 +1,26 @@
+{
+  "name": "rzmedical-e2e-ia",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pipeline de génération et d'évaluation de tests E2E Playwright par IA pour RZMedical",
+  "scripts": {
+    "test:manual": "playwright test --project=manual",
+    "test:generated": "playwright test tests/generated",
+    "test:all": "playwright test",
+    "test:ui": "playwright test --ui",
+    "test:report": "playwright show-report",
+    "typecheck": "tsc --noEmit",
+    "setup:app": "powershell -ExecutionPolicy Bypass -File scripts/setup-rzmedical.ps1",
+    "start:app": "powershell -ExecutionPolicy Bypass -File scripts/start-rzmedical.ps1",
+    "reset:db": "powershell -ExecutionPolicy Bypass -File scripts/reset-db.ps1",
+    "extract:context": "node generator/context_extractor.mjs",
+    "generate": "python generator/generate.py",
+    "eval": "powershell -ExecutionPolicy Bypass -File eval/run_eval.ps1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.8.3"
+  }
+}
+
