@@ -1,0 +1,222 @@
+[
+  {
+    "id": "W01",
+    "app": "web",
+    "route": "/",
+    "auth": "none",
+    "role": "Visiteur",
+    "type": "Nominal",
+    "titre": "Accès accueil et navigation vers le catalogue",
+    "description": "Ouvrir la page d'accueil de la boutique, vérifier l'affichage du contenu principal, puis naviguer vers le catalogue (/catalogue) et vérifier la présence des produits."
+  },
+  {
+    "id": "W02",
+    "app": "web",
+    "route": "/catalogue",
+    "auth": "none",
+    "role": "Visiteur",
+    "type": "Nominal",
+    "titre": "Filtrage par catégorie et sous-catégorie",
+    "description": "Depuis le catalogue ou le menu de navigation, sélectionner une catégorie puis une sous-catégorie et vérifier que l'URL et la liste des produits affichés sont filtrées."
+  },
+  {
+    "id": "W03",
+    "app": "web",
+    "route": "/marques",
+    "auth": "none",
+    "role": "Visiteur",
+    "type": "Nominal",
+    "titre": "Consultation des marques",
+    "description": "Ouvrir la page /marques, vérifier l'affichage des marques disponibles et naviguer sur une marque ou ses produits associés."
+  },
+  {
+    "id": "W04",
+    "app": "web",
+    "route": "/catalogue",
+    "auth": "none",
+    "role": "Visiteur",
+    "type": "Nominal",
+    "titre": "Recherche produit et ouverture fiche produit",
+    "description": "Depuis /catalogue, rechercher un produit (ex: Tensiomètre) et cliquer sur sa fiche produit pour vérifier le nom, le prix et le bouton d'ajout au panier."
+  },
+  {
+    "id": "W05",
+    "app": "web",
+    "route": "/catalogue",
+    "auth": "none",
+    "role": "Visiteur",
+    "type": "Nominal",
+    "titre": "Ajout au panier et mise à jour des quantités",
+    "description": "Ouvrir un produit disponible, l'ajouter au panier, naviguer vers /panier, modifier la quantité puis vérifier la mise à jour du total."
+  },
+  {
+    "id": "W06",
+    "app": "web",
+    "route": "/panier",
+    "auth": "none",
+    "role": "Visiteur",
+    "type": "Erreur",
+    "titre": "État panier vide",
+    "description": "Ouvrir /panier avec un panier vide et vérifier le message indiquant que le panier est vide ainsi que l'absence de validation de commande."
+  },
+  {
+    "id": "W07",
+    "app": "web",
+    "route": "/inscription",
+    "auth": "none",
+    "role": "Visiteur",
+    "type": "Nominal",
+    "titre": "Inscription client réussie",
+    "description": "Remplir le formulaire d'inscription sur /inscription avec un email unique (horodaté), mot de passe, prénom, nom, matricule fiscale et activité, soumettre et vérifier la connexion/redirection."
+  },
+  {
+    "id": "W08",
+    "app": "web",
+    "route": "/inscription",
+    "auth": "none",
+    "role": "Visiteur",
+    "type": "Erreur",
+    "titre": "Inscription client avec champs obligatoires manquants",
+    "description": "Soumettre le formulaire sur /inscription avec des champs obligatoires vides et vérifier que la soumission est bloquée ou affiche un message d'erreur."
+  },
+  {
+    "id": "W09",
+    "app": "web",
+    "route": "/connexion",
+    "auth": "none",
+    "role": "Client",
+    "type": "Nominal",
+    "titre": "Connexion client réussie",
+    "description": "Se connecter sur /connexion avec le compte client de test (E2E_CLIENT_EMAIL / E2E_CLIENT_PASSWORD) et vérifier l'accès au compte (/compte) ou à la session connectée."
+  },
+  {
+    "id": "W10",
+    "app": "web",
+    "route": "/connexion",
+    "auth": "none",
+    "role": "Visiteur",
+    "type": "Erreur",
+    "titre": "Connexion client avec mauvais mot de passe",
+    "description": "Tenter de se connecter sur /connexion avec un mot de passe invalide et vérifier qu'un message d'erreur s'affiche et que l'utilisateur reste sur /connexion."
+  },
+  {
+    "id": "W11",
+    "app": "web",
+    "route": "/catalogue",
+    "auth": "client",
+    "role": "Client",
+    "type": "Nominal",
+    "titre": "Passage de commande depuis le panier",
+    "description": "En tant que client connecté, ajouter un produit au panier, aller sur /panier puis /commande, confirmer la commande et vérifier la confirmation."
+  },
+  {
+    "id": "W12",
+    "app": "web",
+    "route": "/support",
+    "auth": "none",
+    "role": "Visiteur",
+    "type": "Nominal + Erreur",
+    "titre": "Envoi d'un ticket de support et validation champs vides",
+    "description": "Sur /support, vérifier d'abord la validation lorsque des champs sont vides, puis remplir le formulaire et envoyer un ticket de support avec confirmation."
+  },
+  {
+    "id": "A01",
+    "app": "admin",
+    "route": "/signin",
+    "auth": "none",
+    "role": "Admin",
+    "type": "Nominal",
+    "titre": "Connexion admin réussie et ouverture tableau de bord",
+    "description": "Sur /signin, saisir l'email et le mot de passe admin (E2E_ADMIN_EMAIL / E2E_ADMIN_PASSWORD), soumettre et vérifier la redirection vers / et l'affichage du tableau de bord."
+  },
+  {
+    "id": "A02",
+    "app": "admin",
+    "route": "/signin",
+    "auth": "none",
+    "role": "Visiteur",
+    "type": "Erreur",
+    "titre": "Connexion admin avec mauvais identifiants",
+    "description": "Sur /signin, saisir un email ou mot de passe incorrect, soumettre et vérifier l'affichage du message d'erreur sans redirection."
+  },
+  {
+    "id": "A03",
+    "app": "admin",
+    "route": "/products",
+    "auth": "none",
+    "role": "Visiteur",
+    "type": "Sécurité",
+    "titre": "Redirection des routes protégées sans session",
+    "description": "Sans session admin dans localStorage, accéder à /products et vérifier que l'application redirige vers /signin."
+  },
+  {
+    "id": "A04",
+    "app": "admin",
+    "route": "/products",
+    "auth": "admin",
+    "role": "Admin",
+    "type": "Nominal",
+    "titre": "Liste, recherche et création d'un produit",
+    "description": "Sur /products avec session admin, vérifier l'affichage des produits, tester la recherche et ouvrir le formulaire de création de produit."
+  },
+  {
+    "id": "A05",
+    "app": "admin",
+    "route": "/products",
+    "auth": "admin",
+    "role": "Admin",
+    "type": "Erreur",
+    "titre": "Refus création produit incomplet",
+    "description": "Sur /products, ouvrir le formulaire de création de produit et soumettre sans remplir les champs obligatoires ; vérifier le message de validation."
+  },
+  {
+    "id": "A06",
+    "app": "admin",
+    "route": "/categories",
+    "auth": "admin",
+    "role": "Admin",
+    "type": "Nominal",
+    "titre": "Consultation des catégories et marques",
+    "description": "Accéder à /categories puis /brands en tant qu'admin et vérifier l'affichage des listes."
+  },
+  {
+    "id": "A07",
+    "app": "admin",
+    "route": "/orders",
+    "auth": "admin",
+    "role": "Admin",
+    "type": "Nominal",
+    "titre": "Consultation des commandes admin",
+    "description": "Accéder à /orders en tant qu'admin et vérifier l'affichage du tableau/liste des commandes et des filtres ou actions."
+  },
+  {
+    "id": "A08",
+    "app": "admin",
+    "route": "/invoices",
+    "auth": "admin",
+    "role": "Admin",
+    "type": "Nominal",
+    "titre": "Consultation des factures et devis",
+    "description": "Accéder à /invoices puis /devis en tant qu'admin et vérifier le chargement des listes et boutons d'action."
+  },
+  {
+    "id": "A09",
+    "app": "admin",
+    "route": "/support",
+    "auth": "admin",
+    "role": "Admin",
+    "type": "Nominal",
+    "titre": "Gestion des tickets support côté admin",
+    "description": "Accéder à /support en tant qu'admin et vérifier l'affichage de la vue des tickets support."
+  },
+  {
+    "id": "A10",
+    "app": "admin",
+    "route": "/",
+    "auth": "admin",
+    "role": "Admin",
+    "type": "Nominal",
+    "titre": "Déconnexion administrateur",
+    "description": "Depuis l'interface admin authentifiée, déclencher la déconnexion et vérifier le retour vers /signin et la suppression de la session."
+  }
+]
