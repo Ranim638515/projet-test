@@ -36,6 +36,9 @@ FORBIDDEN_PATTERNS: list[tuple[str, str]] = [
     (r"\bsetTimeout\s*\(", "Usage interdit de setTimeout() dans un test"),
     (r"['\"]xpath=", "Sélecteur XPath explicite interdit"),
     (r"\.locator\(\s*['\"]//", "Sélecteur XPath '//' interdit"),
+    (r"\.\s*expect\s*\(", "Méthode invalide locator.expect(...) : utilisez await expect(locator).toBeVisible()"),
+    (r"\bexpect\s*\([^)]+\)\s*\.\s*(?:click|fill|press|type|check|selectOption)\s*\(", "Erreur de syntaxe : utilisez locator.click(), jamais expect(locator).click()"),
+    (r"\bwaitForChanges\s*\(", "Méthode inexistante page.waitForChanges() : utilisez expect(...)"),
 ]
 
 
@@ -54,8 +57,8 @@ def check_static_rules(code: str) -> list[str]:
     return issues
 
 
-def check_typescript() -> str:
-    """Lance `tsc --noEmit` sur le workspace et retourne les erreurs éventuelles."""
+def check_typescript(target_file: Path | None = None) -> str:
+    """Lance `tsc --noEmit` et filtre sur `target_file` si précisé."""
     proc = subprocess.run(
         [_npx_cmd(), "tsc", "--noEmit"],
         cwd=ROOT_DIR,
@@ -68,6 +71,10 @@ def check_typescript() -> str:
     if proc.returncode == 0:
         return ""
     output = (proc.stdout + "\n" + proc.stderr).strip()
+    if target_file is not None:
+        rel = target_file.resolve().relative_to(ROOT_DIR.resolve()).as_posix()
+        matching = [ln for ln in output.splitlines() if rel in ln.replace("\\", "/")]
+        return "\n".join(matching)[:3000]
     return output[:3000]
 
 
@@ -91,12 +98,13 @@ def _extract_playwright_error(stdout: str, stderr: str) -> str:
 
         walk_suites(report.get("suites", []))
         if errors:
-            return "\n---\n".join(errors)[:3000]
+            joined = "\n---\n".join(errors)
+            return re.sub(r"\x1b\[[0-9;]*m", "", joined)[:3000]
     except json.JSONDecodeError:
         pass
 
     combined = (stderr + "\n" + stdout).strip()
-    return combined[:3000]
+    return re.sub(r"\x1b\[[0-9;]*m", "", combined)[:3000]
 
 
 def execute_test(
@@ -109,7 +117,7 @@ def execute_test(
     """Exécute les validations statiques puis lance Playwright sur `test_file`."""
     code = test_file.read_text(encoding="utf-8")
     static_errors = check_static_rules(code) if enforce_static else []
-    ts_errors = check_typescript()
+    ts_errors = check_typescript(test_file)
 
     if static_errors or ts_errors:
         return ExecutionResult(

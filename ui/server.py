@@ -23,6 +23,7 @@ GENERATOR_DIR = ROOT_DIR / "generator"
 if str(GENERATOR_DIR) not in sys.path:
     sys.path.insert(0, str(GENERATOR_DIR))
 
+from agents.llm_client import get_llm_config, list_ollama_models
 from orchestrator import (
     PARCOURS_FILE,
     RUNS_LOG,
@@ -49,6 +50,7 @@ class ExecuteRequest(BaseModel):
     auth: str = "none"
     mode: str = "v2_robuste"
     max_heal: int = 3
+    provider: str | None = None
     model: str | None = None
 
 
@@ -97,6 +99,9 @@ def _run_job(job_id: str, req: ExecuteRequest) -> None:
                 if "final_code" in summary:
                     job["code"] = summary["final_code"]
 
+    prev_provider = os.environ.get("LLM_PROVIDER")
+    if req.provider:
+        os.environ["LLM_PROVIDER"] = req.provider
     try:
         if req.parcours_id:
             parcours = dict(find_parcours(req.parcours_id))
@@ -136,6 +141,12 @@ def _run_job(job_id: str, req: ExecuteRequest) -> None:
             JOBS[job_id]["status"] = "error"
             JOBS[job_id]["error"] = str(exc)
             JOBS[job_id]["events"].append({"type": "error", "message": str(exc)})
+    finally:
+        if req.provider:
+            if prev_provider is None:
+                os.environ.pop("LLM_PROVIDER", None)
+            else:
+                os.environ["LLM_PROVIDER"] = prev_provider
 
 
 @app.get("/", response_class=HTMLResponse)
@@ -145,15 +156,39 @@ def index() -> str:
 
 
 @app.get("/api/status")
-def api_status() -> dict[str, Any]:
+def api_status(provider: str | None = Query(default=None)) -> dict[str, Any]:
     load_dotenv(ROOT_DIR / ".env", override=True)
+    active_provider = (provider or os.getenv("LLM_PROVIDER", "ollama")).strip().lower() or "ollama"
+    parcours = load_parcours() if PARCOURS_FILE.exists() else []
+    ollama_info = list_ollama_models()
     groq_key = os.getenv("GROQ_API_KEY", "").strip()
     groq_ok = bool(groq_key and groq_key != "gsk_CHANGE_ME")
-    parcours = load_parcours() if PARCOURS_FILE.exists() else []
 
+    if active_provider == "groq":
+        return {
+            "provider": "groq",
+            "llm_configured": groq_ok,
+            "llm_url": "https://api.groq.com",
+            "llm_model": os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"),
+            "available_models": ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b"],
+            "ollama_ok": ollama_info["ok"],
+            "groq_ok": groq_ok,
+            "parcours": parcours,
+        }
+
+    default_model = os.getenv("OLLAMA_MODEL", "llama3.2:latest")
+    models = ollama_info["models"] or [default_model]
+    if default_model not in models and ollama_info["models"]:
+        default_model = models[0]
     return {
-        "groq_configured": groq_ok,
-        "groq_model": os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"),
+        "provider": "ollama",
+        "llm_configured": ollama_info["ok"],
+        "llm_url": ollama_info["url"],
+        "llm_model": default_model,
+        "available_models": models,
+        "llm_error": ollama_info.get("error"),
+        "ollama_ok": ollama_info["ok"],
+        "groq_ok": groq_ok,
         "parcours": parcours,
     }
 

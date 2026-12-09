@@ -290,9 +290,9 @@ def run_parcours_pipeline(
         event_callback,
         "agent_start",
         agent="test_generator",
-        message=f"Génération du script Playwright via Groq ({mode})",
+        message=f"Génération du script Playwright via LLM ({mode})",
     )
-    print("  [Agent Test Generator] Génération du script Playwright via Groq...")
+    print("  [Agent Test Generator] Génération du script Playwright via LLM...")
     gen_res = generate_test(parcours, analysis, mode=mode, model=model)
     total_tokens += gen_res.llm.total_tokens
 
@@ -324,7 +324,7 @@ def run_parcours_pipeline(
         message="Audit et validation du script généré...",
     )
     print("  [Agent Test Reviewer] Évaluation de la qualité du test généré...")
-    review_res = review_test(parcours, gen_res.code, analysis, mode=mode, model=model)
+    review_res = review_test(parcours, gen_res.code, analysis, mode=mode, model=model, test_file=out_file)
     if review_res.llm:
         total_tokens += review_res.llm.total_tokens
 
@@ -375,7 +375,7 @@ def run_parcours_pipeline(
             agent="test_reviewer",
             message="Re-vérification du script révisé...",
         )
-        review_res = review_test(parcours, revised.code, analysis, mode=mode, model=model)
+        review_res = review_test(parcours, revised.code, analysis, mode=mode, model=model, test_file=out_file)
         if review_res.llm:
             total_tokens += review_res.llm.total_tokens
         _emit(

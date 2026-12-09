@@ -73,6 +73,39 @@ def diagnose_failure(
             fix_instructions="Attendre la fenêtre de rate-limit ou réutiliser un storageState.",
         )
 
+    if exec_result.exec_status == "static_failed":
+        issues_summary = "\n".join(exec_result.static_errors)
+        if exec_result.ts_errors:
+            issues_summary = (issues_summary + "\n" + exec_result.ts_errors).strip()
+        category = "SYNTAX_ERROR" if exec_result.ts_errors else "STATIC_VIOLATION"
+        extra_hint = ""
+        if "TS1507" in issues_summary:
+            extra_hint += (
+                "Erreur regex TS1507 : un caractère `+`, `*` ou `?` n'est pas échappé dans `/.../`. "
+                "Remplace toute regex contenant `+` (ex: `/+216.../i`) par une chaîne entre apostrophes (ex: '+216 28 113 131') ou supprime cette ligne. "
+            )
+        if "toHaveURL" in issues_summary:
+            extra_hint += (
+                "Erreur TS2551 : toHaveURL() s'applique uniquement à `page` (`await expect(page).toHaveURL(...)`), JAMAIS à un `locator` (`getByRole(...)`). "
+            )
+        if "Import '@playwright/test' manquant" in issues_summary or "Cannot find name 'test'" in issues_summary:
+            extra_hint += (
+                "Ajoute OBLIGATOIREMENT en toute première ligne du fichier : `import { test, expect } from '@playwright/test';`. "
+            )
+        return DebugDiagnosis(
+            category=category,
+            can_heal=True,
+            confidence="high",
+            root_cause=f"Erreur de compilation TypeScript ou règle Playwright : {issues_summary[:260]}",
+            fix_instructions=(
+                extra_hint
+                + "Corriger exactement les lignes signalées ci-dessous. "
+                "Remplacer tout locator.expect(...) par await expect(locator).toBeVisible(), "
+                "supprimer toute méthode inexistante (ex: waitForChanges, waitForTimeout) :\n"
+                + issues_summary[:1200]
+            ),
+        )
+
     static_list = list(exec_result.static_errors)
     if exec_result.ts_errors:
         static_list.append(f"TypeScript:\n{exec_result.ts_errors}")

@@ -26,7 +26,7 @@ class PageAnalysis:
     aria_snapshot: str
     interactive_elements: list[dict[str, Any]]
 
-    def to_prompt_json(self, max_elements: int = 35, max_aria_chars: int = 6000) -> str:
+    def to_prompt_json(self, max_elements: int = 20, max_aria_chars: int = 2500) -> str:
         """Formate l'analyse en JSON compact pour les agents LLM."""
         payload = {
             "parcours_id": self.parcours_id,

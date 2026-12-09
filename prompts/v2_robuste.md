@@ -31,10 +31,23 @@ Génère un test Playwright **robuste, déterministe et maintenable** à partir 
    - **INTERDIT** : `page.waitForTimeout(...)` ou `setTimeout` / `sleep`.
    - Utilise uniquement les assertions auto-retry de Playwright : `await expect(locator).toBeVisible()`, `await expect(page).toHaveURL(...)`, `await expect(locator).toContainText(...)`.
 4. **Navigation relative** :
-   - Utilise `await page.goto('{{route}}')` (le `baseURL` est géré par `playwright.config.ts`).
-5. **Qualité TypeScript** :
+   - Utilise `await page.goto('{{route}}', { waitUntil: 'domcontentloaded' });` (le `baseURL` est géré par `playwright.config.ts`).
+5. **Qualité TypeScript & syntaxe Playwright exacte** :
    - Code strictement typé, compilable sans erreur avec `tsc --noEmit`.
-   - Ne fabrique pas de sélecteurs absents du snapshot de l'Analyzer sauf navigation claire décrite dans le parcours.
+   - Exemple exact attendu :
+     ```typescript
+     import { test, expect } from '@playwright/test';
+
+     test('Vérification de la page', async ({ page }) => {
+       await page.goto('{{route}}', { waitUntil: 'domcontentloaded' });
+       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+       await expect(page.getByRole('link', { name: 'Catalogue' }).first()).toBeVisible();
+     });
+     ```
+   - **NE JAMAIS écrire** `locator.expect(...)`, `expect(locator).click()`, `page.waitForChanges()`, `toBeDisplayed()`, ni cliquer sur un lien `mailto:` / `tel:`.
+   - Pour les chaînes contenant `+`, `(`, `)`, `*`, `?`, utilise une **chaîne simple** (`{ name: '+216 ...' }`), JAMAIS une regex `/+.../`.
+   - **Reste court et ciblé :** écris uniquement **2 à 4 assertions** sur les éléments principaux réellement visibles (ex: le `heading` de niveau 1 ou le lien/bouton principal du scénario).
+   - **N'interagis JAMAIS** avec les boutons de menu mobile potentiellement cachés (`Fermer le menu`, `Ouvrir le menu`). Utilise `.first()` si un lien/bouton apparaît plusieurs fois dans le snapshot.
 
 ## Format de sortie
 Retourne **UNIQUEMENT** le code TypeScript complet du fichier `.spec.ts` dans un seul bloc ```typescript ... ``` sans texte avant ni après.

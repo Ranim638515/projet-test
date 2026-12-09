@@ -481,12 +481,12 @@
       <div class="brand-icon">E2E</div>
       <div>
         <h1>AI E2E Test Studio</h1>
-        <p>Génération, validation et auto-réparation Playwright par 6 agents IA (Groq)</p>
+        <p>Génération, validation et auto-réparation Playwright par 6 agents IA (Ollama)</p>
       </div>
     </div>
     <div class="header-status">
       <span class="pill"><span id="dot-target" class="dot"></span> <span id="target-label">URL cible : non vérifiée</span></span>
-      <span class="pill"><span id="dot-groq" class="dot"></span> <span id="groq-label">Groq API</span></span>
+      <span class="pill"><span id="dot-llm" class="dot"></span> <span id="llm-label">Ollama</span></span>
       <button class="btn-secondary" type="button" onclick="refreshAll()">Actualiser</button>
     </div>
   </header>
@@ -496,8 +496,8 @@
     <section class="card">
       <h2 class="card-title"><span><span class="step-tag">CONFIG</span> Application cible &amp; Scénario</span></h2>
 
-      <div id="groq-alert" class="alert-warn">
-        Clé <code>GROQ_API_KEY</code> absente dans <code>.env</code>. Copiez <code>.env.example</code> vers <code>.env</code> et renseignez votre clé Groq.
+      <div id="llm-alert" class="alert-warn">
+        Serveur LLM injoignable. Vérifiez <code>OLLAMA_BASE_URL</code> dans <code>.env</code> (ex: <code>http://10.25.13.97:11435</code>).
       </div>
 
       <label for="urlInput">URL de l'application web à tester (locale ou distante)</label>
@@ -544,24 +544,28 @@
 
       <div class="row2">
         <div>
-          <label for="healSelect">Max réparations Self-Healing</label>
-          <select id="healSelect">
-            <option value="3" selected>3 itérations (recommandé)</option>
-            <option value="2">2 itérations</option>
-            <option value="1">1 itération</option>
-            <option value="0">0 (sans réparation)</option>
+          <label for="providerSelect">Fournisseur IA</label>
+          <select id="providerSelect" onchange="refreshStatus(this.value)">
+            <option value="ollama" selected>Ollama (local / LAN)</option>
+            <option value="groq">Groq Cloud</option>
           </select>
         </div>
         <div>
-          <label for="modelInput">Modèle Groq</label>
-          <input id="modelInput" list="groqModels" type="text" value="openai/gpt-oss-120b" />
-          <datalist id="groqModels">
-            <option value="openai/gpt-oss-120b"></option>
-            <option value="openai/gpt-oss-20b"></option>
-            <option value="qwen/qwen3.8-27b"></option>
-          </datalist>
+          <label for="modelInput">Modèle IA</label>
+          <select id="modelInput">
+            <option value="llama3.2:latest">llama3.2:latest</option>
+            <option value="phi3:latest">phi3:latest</option>
+          </select>
         </div>
       </div>
+
+      <label for="healSelect">Max réparations Self-Healing</label>
+      <select id="healSelect">
+        <option value="3" selected>3 itérations (recommandé)</option>
+        <option value="2">2 itérations</option>
+        <option value="1">1 itération</option>
+        <option value="0">0 (sans réparation)</option>
+      </select>
 
       <button id="execBtn" class="btn-primary" type="button" onclick="executePipeline()">
         ▶ Exécuter tous les agents
@@ -690,17 +694,34 @@
       }
     }
 
-    async function refreshStatus() {
-      const res = await fetch("/api/status");
+    async function refreshStatus(forcedProvider = null) {
+      const sel = document.getElementById("providerSelect");
+      const query = forcedProvider ? `?provider=${encodeURIComponent(forcedProvider)}` : "";
+      const res = await fetch(`/api/status${query}`);
       const data = await res.json();
 
-      document.getElementById("dot-groq").className = "dot " + (data.groq_configured ? "up" : "warn");
-      document.getElementById("groq-label").textContent = data.groq_configured
-        ? `Groq prêt (${data.groq_model})`
-        : "Groq non configuré";
-      document.getElementById("groq-alert").style.display = data.groq_configured ? "none" : "block";
-      if (data.groq_model) {
-        document.getElementById("modelInput").value = data.groq_model;
+      if (sel && !forcedProvider) {
+        sel.value = data.provider || "ollama";
+      }
+
+      const providerLabel = data.provider === "groq" ? "Groq" : "Ollama";
+      document.getElementById("dot-llm").className = "dot " + (data.llm_configured ? "up" : "warn");
+      document.getElementById("llm-label").textContent = data.llm_configured
+        ? `${providerLabel} OK (${data.llm_model})`
+        : `${providerLabel} hors ligne`;
+      const alertBox = document.getElementById("llm-alert");
+      alertBox.style.display = data.llm_configured ? "none" : "block";
+      if (!data.llm_configured && data.llm_error) {
+        alertBox.textContent = `Impossible de joindre ${providerLabel} (${data.llm_url}) : ${data.llm_error}`;
+      }
+
+      const modelSelect = document.getElementById("modelInput");
+      const models = data.available_models || [data.llm_model];
+      modelSelect.innerHTML = models
+        .map((m) => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`)
+        .join("");
+      if (data.llm_model) {
+        modelSelect.value = data.llm_model;
       }
 
       parcoursList = data.parcours || [];
@@ -757,13 +778,14 @@
       const auth = document.getElementById("authSelect").value;
       const mode = document.getElementById("modeSelect").value;
       const max_heal = Number(document.getElementById("healSelect").value);
+      const provider = document.getElementById("providerSelect").value;
       const model = document.getElementById("modelInput").value.trim() || null;
 
       try {
         const res = await fetch("/api/execute", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ url, objective, parcours_id, auth, mode, max_heal, model }),
+          body: JSON.stringify({ url, objective, parcours_id, auth, mode, max_heal, provider, model }),
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.detail || "Erreur de lancement");
@@ -829,7 +851,7 @@
                 <div class="kpi"><strong>Statut :</strong> ${stLabel}</div>
                 <div class="kpi"><strong>Score Reviewer :</strong> ${s.review_score ?? "-"}/100</div>
                 <div class="kpi"><strong>Réparations :</strong> ${s.heal_iterations}</div>
-                <div class="kpi"><strong>Tokens Groq :</strong> ${s.total_tokens}</div>
+                <div class="kpi"><strong>Tokens IA :</strong> ${s.total_tokens}</div>
                 <div class="kpi"><strong>Durée :</strong> ${s.duration_s}s</div>
                 <div class="kpi"><strong>Fichier :</strong> <code>${escapeHtml(s.file || "")}</code></div>
               `;

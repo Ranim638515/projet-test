@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from .analyzer import PageAnalysis
-from .executor import check_static_rules
+from .executor import check_static_rules, check_typescript
 from .llm_client import LLMResponse, call_groq, extract_json_object
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
@@ -43,8 +43,13 @@ def _render(template: str, values: dict[str, str]) -> str:
     return out
 
 
-def deterministic_test_checks(code: str, *, enforce_static: bool = True) -> list[str]:
-    """Vérifications déterministes sur la structure et la qualité du test généré."""
+def deterministic_test_checks(
+    code: str,
+    *,
+    enforce_static: bool = True,
+    test_file: Path | None = None,
+) -> list[str]:
+    """Vérifications déterministes sur la structure, les règles statiques et TypeScript."""
     issues = check_static_rules(code) if enforce_static else []
 
     if "test(" not in code and "test.describe(" not in code:
@@ -57,6 +62,11 @@ def deterministic_test_checks(code: str, *, enforce_static: bool = True) -> list
     if re.search(r"expect\s*\(\s*(true|1)\s*\)\s*\.toBe\s*\(\s*(true|1)\s*\)", code):
         issues.append("Assertion triviale détectée : expect(true).toBe(true).")
 
+    if test_file is not None and test_file.exists():
+        ts_err = check_typescript(test_file)
+        if ts_err:
+            issues.append(f"Erreur TypeScript (tsc) : {ts_err}")
+
     return issues
 
 
@@ -67,10 +77,15 @@ def review_test(
     *,
     mode: str = "v2_robuste",
     model: str | None = None,
+    test_file: Path | None = None,
 ) -> ReviewResult:
     """Évalue la qualité, la pertinence et la fidélité au DOM d'un test généré."""
     enforce_static = mode != "v1_naif"
-    det_issues = deterministic_test_checks(test_code, enforce_static=enforce_static)
+    det_issues = deterministic_test_checks(
+        test_code,
+        enforce_static=enforce_static,
+        test_file=test_file,
+    )
 
     # En mode v1_naif, on garde la mesure brute mais on enregistre l'audit
     analysis_json = (

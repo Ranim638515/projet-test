@@ -4,10 +4,10 @@
   "requestedUrl": "http://localhost:3000",
   "finalUrl": "http://localhost:3000/",
   "httpStatus": 200,
-  "title": "Matériel Médical et Dentaire Professionnel en Tunisie | Randz Medical · RZMedical",
+  "title": "Matériel Médical et Dentaire Professionnel en Tunisie | Randz Medical · RANDZ Medical",
   "auth": "none",
-  "extractedAt": "2026-12-09T16:13:16.267Z",
-  "ariaSnapshot": "- link \"Aller au contenu\":\n  - /url: \"#contenu\"\n- paragraph: Livraison express vers toute la Tunisie\n- link \"Écrire à randzmedical@outlook.com\":\n  - /url: mailto:randzmedical@outlook.com\n  - text: randzmedical@outlook.com\n- link \"Appeler le +216 28 113 131\":\n  - /url: tel:+21628113131\n  - text: +216 28 113 131\n- button \"Masquer la barre\"\n- banner:\n  - button \"Ouvrir le menu\"\n  - link \"RZMedical — Accueil\":\n    - /url: /\n    - img \"RZMedical\"\n  - button \"Rechercher un produit, une marque... ⌘ K\"\n  - navigation \"Navigation principale\":\n    - link \"Catalogue\":\n      - /url: /catalogue\n    - link \"Nouveautés\":\n      - /url: /catalogue?filter=new\n    - link \"Promotions\":\n      - /url: /catalogue?promo=1\n  - link \"Se connecter\":\n    - /url: /connexion\n    - text: Connexion\n  - button \"Panier (0 article)\": Panier\n- main:\n  - img \"RZ Medical – Équipements médicaux et dentaires\"\n  - heading \"L'excellence médicale, à portée de votre cabinet.\" [level=1]\n  - paragraph: R&Z Medical distribue du matériel médical et dentaire certifié aux professionnels de santé partout en Tunisie. Commandez aujourd'hui, recevez sous 24-48h.\n  - link \"Explorer le catalogue\":\n    - /url: /catalogue\n  - link \"+216 28 113 131\":\n    - /url: tel:+21628113131\n  - text: Défiler\n  - paragraph: Sélection\n  - heading \"Nouveautés\" [level=2]\n  - paragraph: Les dernières références ajoutées à notre catalogue.\n  - link \"Voir tout\":\n    - /url: /catalogue?filter=new\n  - region \"Produits défilables\":\n    - article:\n      - link \"Papier articulating bleu 50µm\":\n        - /url: /produit/RZM-DENT-ARTICULATE\n        - button \"Ajouter aux favoris\"\n      - paragraph: Bausch\n      - paragraph: \"Réf: RZM-DENT-ARTICULATE\"\n      - heading \"Papier articulating bleu 50µm\" [level=3]:\n        - link \"Papier articulating bleu 50µm\":\n          - /url: /produit/RZM-DENT-ARTICULATE\n      - text: En stock 12,000 DT\n      - button \"Ajouter au panier\"\n    - article:\n      - link \"Oxymètre de pouls Beurer PO 30\":\n        - /url: /produit/RZM-BEU-PO30\n        - img \"Oxymètre de pouls Beurer PO 30 Beurer — Randz Medical Tunisie\"\n        - text: Promotion\n        - button \"Ajouter aux favoris\"\n      - paragraph: Beurer\n      - paragraph: \"Réf: RZM-BEU-PO30\"\n      - heading \"Oxymètre de pouls Beurer PO 30\" [level=3]:\n        - link \"Oxymètre de pouls Beurer PO 30\":\n          - /url: /produit/RZM-BEU-PO30\n      - text: En stock 132,050 DT 139,000 DT -5%\n      - button \"Ajouter au panier\"\n    - article:\n      - link \"OMRON Complete 2-en-1\":\n        - /url: /produit/RZM-OMR-COMPLETE\n        - img \"OMRON Complete 2-en-1 Omron — Randz Medical Tunisie\"\n        - text: Promotion\n        - button \"Ajouter aux favoris\"\n      - text: Livraison gratuite\n      - paragraph: Omron\n      - paragraph: \"Réf: RZM-OMR-COMPLETE\"\n      - heading \"OMRON Complete 2-en-1\" [level=3]:\n        - link \"OMRON Complete 2-en-1\":\n          - /url: /produit/RZM-OMR-COMPLETE\n      - text: En stock 559,200 DT 699,000 DT -20%\n      - button \"Ajouter au panier\"\n    - article:\n      - link \"Tensiomètre OMRON M7 Intelli IT AFib\":\n        - /url: /produit/RZM-OMR-M7AFIB\n        - img \"Tensiomètre OMRON M7 Intelli IT AFib Omron — Randz Medical Tunisie\"\n        - text: Promotion\n        - button \"Ajouter aux favoris\"\n      - text: Livraison gratuite\n      - paragraph: Omron\n      - paragraph: \"Réf: RZM-OMR-M7AFIB\"\n      - heading \"Tensiomètre OMRON M7 Intelli IT AFib\" [level=3]:\n        - link \"Tensiomètre OMRON M7 Intelli IT AFib\":\n          - /url: /produit/RZM-OMR-M7AFIB\n      - text: En stock 466,650 DT 549,000 DT -15%\n      - button \"Ajouter au panier\"\n    - article:\n      - link \"Tensiomètre OMRON M2+ Connect\":\n        - /url: /produit/RZM-OMR-M2CONNECT\n        - img \"Tensiomètre OMRON M2+ Connect Omron — Randz Medical Tunisie\"\n        - text: Promotion\n        - button \"Ajouter aux favoris\"\n      - text: Livraison gratuite\n      - paragraph: Omron\n      - paragraph: \"Réf: RZM-OMR-M2CONNECT\"\n      - heading \"Tensiomètre OMRON M2+ Connect\" [level=3]:\n        - link \"Tensiomètre OMRON M2+ Connect\":\n          - /url: /produit/RZM-OMR-M2CONNECT\n      - text: En stock 302,680 DT 329,000 DT -8%\n      - button \"Ajouter au panier\"\n    - article:\n      - link \"Tensiomètre OMRON M2+\":\n        - /url: /produit/RZM-OMR-M2PLUS\n        - img \"Tensiomètre OMRON M2+ Omron — Randz Medical Tunisie\"\n        - text: Promotion\n        - button \"Ajouter aux favoris\"\n      - text: Livraison gratuite\n      - paragraph: Omron\n      - paragraph: \"Réf: RZM-OMR-M2PLUS\"\n      - heading \"Tensiomètre OMRON M2+\" [level=3]:\n        - link \"Tensiomètre OMRON M2+\":\n          - /url: /produit/RZM-OMR-M2PLUS\n      - text: En stock 236,550 DT 249,000 DT -5%\n      - button \"Ajouter au panier\"\n    - article:\n      - link \"Tensiomètre OMRON M2\":\n        - /url: /produit/RZM-OMR-M2\n        - img \"Tensiomètre OMRON M2 Omron — Randz Medical Tunisie\"\n        - text: Promotion\n        - button \"Ajouter aux favoris\"\n      - text: Livraison gratuite\n      - paragraph: Omron\n      - paragraph: \"Réf: RZM-OMR-M2\"\n      - heading \"Tensiomètre OMRON M2\" [level=3]:\n        - link \"Tensiomètre OMRON M2\":\n          - /url: /produit/RZM-OMR-M2\n      - text: En stock 208,050 DT 219,000 DT -5%\n      - button \"Ajouter au panier\"\n    - article:\n      - link \"Tensiomètre automatique M2 Basic\":\n        - /url: /produit/RZM-OMR-M2B\n        - img \"Tensiomètre automatique M2 Basic Omron — Randz Medical Tunisie\"\n        - button \"Ajouter aux favoris\"\n      - paragraph: Omron\n      - paragraph: \"Réf: RZM-OMR-M2B\"\n      - heading \"Tensiomètre automatique M2 Basic\" [level=3]:\n        - link \"Tensiomètre automatique M2 Basic\":\n          - /url: /produit/RZM-OMR-M2B\n      - text: En stock 199,000 DT\n      - button \"Ajouter au panier\"\n  - paragraph: Offres du moment\n  - heading \"Ce qu'on a en promo en ce moment\" [level=2]\n  - paragraph: Des prix réduits sur du vrai matériel — jusqu'à épuisement du stock, alors ne tardez pas trop.\n  - link \"Voir toutes les promos\":\n    - /url: /catalogue?promo=1\n  - region \"Produits défilables\":\n    - article:\n      - link \"OMRON Complete 2-en-1\":\n        - /url: /produit/RZM-OMR-COMPLETE\n        - img \"OMRON Complete 2-en-1 Omron — Randz Medical Tunisie\"\n        - text: Promotion\n        - button \"Ajouter aux favoris\"\n      - text: Livraison gratuite\n      - paragraph: Omron\n      - paragraph: \"Réf: RZM-OMR-COMPLETE\"\n      - heading \"OMRON Complete 2-en-1\" [level=3]:\n        - link \"OMRON Complete 2-en-1\":\n          - /url: /produit/RZM-OMR-COMPLETE\n      - text: En stock 559,200 DT 699,000 DT -20%\n      - button \"Ajouter au panier\"\n    - article:\n      - link \"Tensiomètre OMRON M7 Intelli IT AFib\":\n        - /url: /produit/RZM-OMR-M7AFIB\n        - img \"Tensiomètre OMRON M7 Intelli IT AFib Omron — Randz Medical Tunisie\"\n        - text: Promotion\n        - button \"Ajouter aux favoris\"\n      - text: Livraison gratuite\n      - paragraph: Omron\n      - paragraph: \"Réf: RZM-OMR-M7AFIB\"\n      - heading \"Tensiomètre OMRON M7 Intelli IT AFib\" [level=3]:\n        - link \"Tensiomètre OMRON M7 Intelli IT AFib\":\n          - /url: /produit/RZM-OMR-M7AFIB\n      - text: En stock 466,650 DT 549,000 DT -15%\n      - button \"Ajouter au panier\"\n    - article:\n      - link \"Tensiomètre automatique M3 Comfort\":\n        - /url: /produit/RZM-OMR-M3C\n        - img \"Tensiomètre automatique M3 Comfort Omron — Randz Medical Tunisie\"\n        - text: Promotion\n        - button \"Ajouter aux favoris\"\n      - text: Livraison gratuite\n      - paragraph: Omron\n      - paragraph: \"Réf: RZM-OMR-M3C\"\n      - heading \"Tensiomètre automatique M3 Comfort\" [level=3]:\n        - link \"Tensiomètre automatique M3 Comfort\":\n          - /url: /produit/RZM-OMR-M3C\n      - text: En stock 260,100 DT 289,000 DT -10%\n      - button \"Ajouter au panier\"\n    - article:\n      - link \"Tensiomètre OMRON M2+ Connect\":\n        - /url: /produit/RZM-OMR-M2CONNECT\n        - img \"Tensiomètre OMRON M2+ Connect Omron — Randz Medical Tunisie\"\n        - text: Promotion\n        - button \"Ajouter aux favoris\"\n      - text: Livraison gratuite\n      - paragraph: Omron\n      - paragraph: \"Réf: RZM-OMR-M2CONNECT\"\n      - heading \"Tensiomètre OMRON M2+ Connect\" [level=3]:\n        - link \"Tensiomètre OMRON M2+ Connect\":\n          - /url: /produit/RZM-OMR-M2CONNECT\n      - text: En stock 302,680 DT 329,000 DT -8%\n      - button \"Ajouter au panier\"\n    - article:\n      - link \"Tensiomètre professionnel HEM-907\":\n        - /url: /produit/RZM-OMR-HEM907\n        - img \"Tensiomètre professionnel HEM-907 Omron — Randz Medical Tunisie\"\n        - text: Promotion\n        - button \"Ajouter aux favoris\"\n      - text: Livraison gratuite\n      - paragraph: Omron\n      - paragraph: \"Réf: RZM-OMR-HEM907\"\n      - heading \"Tensiomètre professionnel HEM-907\" [level=3]:\n        - link \"Tensiomètre professionnel HEM-907\":\n          - /url: /produit/RZM-OMR-HEM907\n      - text: En stock 1 757,700 DT 1 890,000 DT -7%\n      - button \"Ajouter au panier\"\n    - article:\n      - link \"Tensiomètre OMRON M2+\":\n        - /url: /produit/RZM-OMR-M2PLUS\n        - img \"Tensiomètre OMRON M2+ Omron — Randz Medical Tunisie\"\n        - text: Promotion\n        - button \"Ajouter aux favoris\"\n      - text: Livraison gratuite\n      - paragraph: Omron\n      - paragraph: \"Réf: RZM-OMR-M2PLUS\"\n      - heading \"Tensiomètre OMRON M2+\" [level=3]:\n        - link \"Tensiomètre OMRON M2+\":\n          - /url: /produit/RZM-OMR-M2PLUS\n      - text: En stock 236,550 DT 249,000 DT -5%\n      - button \"Ajouter au panier\"\n    - article:\n      - link \"Tensiomètre OMRON M2\":\n        - /url: /produit/RZM-OMR-M2\n        - img \"Tensiomètre OMRON M2 Omron — Randz Medical Tunisie\"\n        - text: Promotion\n        - button \"Ajouter aux favoris\"\n      - text: Livraison gratuite\n      - paragraph: Omron\n      - paragraph: \"Réf: RZM-OMR-M2\"\n      - heading \"Tensiomètre OMRON M2\" [level=3]:\n        - link \"Tensiomètre OMRON M2\":\n          - /url: /produit/RZM-OMR-M2\n      - text: En stock 208,050 DT 219,000 DT -5%\n      - button \"Ajouter au panier\"\n    - article:\n      - link \"Oxymètre de pouls Beurer PO 30\":\n        - /url: /produit/RZM-BEU-PO30\n        - img \"Oxymètre de pouls Beurer PO 30 Beurer — Randz Medical Tunisie\"\n        - text: Promotion\n        - button \"Ajouter aux favoris\"\n      - paragraph: Beurer\n      - paragraph: \"Réf: RZM-BEU-PO30\"\n      - heading \"Oxymètre de pouls Beurer PO 30\" [level=3]:\n        - link \"Oxymètre de pouls Beurer PO 30\":\n          - /url: /produit/RZM-BEU-PO30\n      - text: En stock 132,050 DT 139,000 DT -5%\n      - button \"Ajouter au panier\"\n  - paragraph: Confiance\n  - heading \"Nos marques partenaires\" [level=2]\n  - paragraph: Nous distribuons les références reconnues du secteur médical et dentaire.\n  - list:\n    - listitem:\n      - link \"Pas de logo Bausch\":\n        - /url: /catalogue?marqueId=8\n    - listitem:\n      - link \"Pas de logo Voco\":\n        - /url: /catalogue?marqueId=7\n    - listitem:\n      - link \"Pas de logo Kerr\":\n        - /url: /catalogue?marqueId=6\n    - listitem:\n      - link \"Pas de logo Dentlux\":\n        - /url: /catalogue?marqueId=5\n    - listitem:\n      - link \"Pas de logo Dentex\":\n        - /url: /catalogue?marqueId=4\n    - listitem:\n      - link \"Pas de logo Rossmax\":\n        - /url: /catalogue?marqueId=3\n    - listitem:\n      - link \"Pas de logo Beurer\":\n        - /url: /catalogue?marqueId=2\n    - listitem:\n      - link \"Pas de logo Omron\":\n        - /url: /catalogue?marqueId=1\n  - paragraph: Nos univers\n  - heading \"Explorer par catégorie\" [level=2]\n  - paragraph: Trouvez rapidement le matériel adapté à votre spécialité.\n  - link \"Tout le catalogue\":\n    - /url: /catalogue\n  - link \"Dentaire 5 sous-catégories\":\n    - /url: /catalogue?categorieId=11\n  - link \"Diagnostic 5 sous-catégories\":\n    - /url: /catalogue?categorieId=1\n  - link \"Soins à domicile 1 sous-catégorie\":\n    - /url: /catalogue?categorieId=10\n  - text: Support client dédié\n  - heading \"Besoin d'un conseil sur-mesure pour votre équipeme",
+  "extractedAt": "2026-12-09T16:59:56.228Z",
+  "ariaSnapshot": "- link \"Aller au contenu\":\n  - /url: \"#contenu\"\n- paragraph: Innovation médicale. Performance professionnelle\n- link \"Écrire à randzmedical@outlook.com\":\n  - /url: mailto:randzmedical@outlook.com\n  - text: randzmedical@outlook.com\n- link \"Appeler le 28113131\":\n  - /url: tel:28113131\n  - text: \"28113131\"\n- button \"Masquer la barre\"\n- banner:\n  - button \"Ouvrir le menu\"\n  - link \"RANDZ Medical — Accueil\":\n    - /url: /\n    - img \"RANDZ Medical\"\n  - button \"Rechercher un produit, une marque... ⌘ K\"\n  - navigation \"Navigation principale\":\n    - link \"Catalogue\":\n      - /url: /catalogue\n    - link \"Nouveautés\":\n      - /url: /catalogue?filter=new\n    - link \"Promotions\":\n      - /url: /catalogue?promo=1\n  - link \"Se connecter\":\n    - /url: /connexion\n    - text: Connexion\n  - button \"Panier (0 article)\": Panier\n- main:\n  - heading \"Matériel médical, livré en confiance.\" [level=1]\n  - paragraph: Équipements certifiés pour les professionnels de santé en Tunisie.\n  - link \"Voir le catalogue\":\n    - /url: /catalogue\n  - region \"Bannières promotionnelles\":\n    - img \"Bannière promotionnelle\"\n    - img \"Bannière promotionnelle\"\n    - img \"Bannière promotionnelle\"\n    - img \"Bannière promotionnelle\"\n    - button \"Diapositive précédente\"\n    - button \"Diapositive suivante\"\n    - button \"Aller à la bannière 1\"\n    - button \"Aller à la bannière 2\"\n    - button \"Aller à la bannière 3\"\n    - button \"Aller à la bannière 4\"\n  - paragraph: Sélection\n  - heading \"Nouveautés\" [level=2]\n  - paragraph: Les dernières références ajoutées à notre catalogue.\n  - link \"Voir tout\":\n    - /url: /catalogue?filter=new\n  - region \"Produits défilables\":\n    - article:\n      - link \"PAQUET GANTS NITRILE NOIR TAILLE S\":\n        - /url: /produit/UUQE-76CFD834\n        - img \"PAQUET GANTS NITRILE NOIR TAILLE S SANS MARQUE — Randz Medical Tunisie\"\n        - button \"Ajouter aux favoris\"\n      - paragraph: SANS MARQUE\n      - paragraph: \"Réf: UUQE-76CFD834\"\n      - heading \"PAQUET GANTS NITRILE NOIR TAILLE S\" [level=3]:\n        - link \"PAQUET GANTS NITRILE NOIR TAILLE S\":\n          - /url: /produit/UUQE-76CFD834\n      - text: En stock 17,800 DT\n      - button \"Ajouter au panier\"\n    - article:\n      - link \"PAQUET GANTS NITRILE NOIR TAILLE L\":\n        - /url: /produit/UUQE-76CFD870\n        - img \"PAQUET GANTS NITRILE NOIR TAILLE L SANS MARQUE — Randz Medical Tunisie\"\n        - button \"Ajouter aux favoris\"\n      - paragraph: SANS MARQUE\n      - paragraph: \"Réf: UUQE-76CFD870\"\n      - heading \"PAQUET GANTS NITRILE NOIR TAILLE L\" [level=3]:\n        - link \"PAQUET GANTS NITRILE NOIR TAILLE L\":\n          - /url: /produit/UUQE-76CFD870\n      - text: En stock 17,800 DT\n      - button \"Ajouter au panier\"\n    - article:\n      - link \"PAQUET GANTS NITRILE BLEU TAILLE S\":\n        - /url: /produit/UUQE-7017C543\n        - img \"PAQUET GANTS NITRILE BLEU TAILLE S SANS MARQUE — Randz Medical Tunisie\"\n        - img \"MY\"\n      - paragraph: SANS MARQUE\n      - paragraph: \"Réf: UUQE-7017C543\"\n      - heading \"PAQUET GANTS NITRILE BLEU TAILLE S\" [level=3]:\n        - link \"PAQUET GANTS NITRILE BLEU TAILLE S\":\n          - /url: /produit/UUQE-7017C543\n      - text: En stock 17,000 DT\n      - button \"Ajouter au panier\"\n    - article:\n      - link \"PAQUET GANTS NITRILE BLEU TAILLE M\":\n        - /url: /produit/UUQE-7017C545\n        - img \"PAQUET GANTS NITRILE BLEU TAILLE M SANS MARQUE — Randz Medical Tunisie\"\n        - img \"MY\"\n      - paragraph: SANS MARQUE\n      - paragraph: \"Réf: UUQE-7017C545\"\n      - heading \"PAQUET GANTS NITRILE BLEU TAILLE M\" [level=3]:\n        - link \"PAQUET GANTS NITRILE BLEU TAILLE M\":\n          - /url: /produit/UUQE-7017C545\n      - text: En stock 17,000 DT\n      - button \"Ajouter au panier\"\n    - article:\n      - link \"PAQUET GANTS LATEX LEGEREMENT POUDRE TAILLE S\":\n        - /url: /produit/UUQE-2DE9CCC8\n        - img \"PAQUET GANTS LATEX LEGEREMENT POUDRE TAILLE S SANS MARQUE — Randz Medical Tunisie\"\n        - img \"MY\"\n      - paragraph: SANS MARQUE\n      - paragraph: \"Réf: UUQE-2DE9CCC8\"\n      - heading \"PAQUET GANTS LATEX LEGEREMENT POUDRE TAILLE S\" [level=3]:\n        - link \"PAQUET GANTS LATEX LEGEREMENT POUDRE TAILLE S\":\n          - /url: /produit/UUQE-2DE9CCC8\n      - text: En stock 17,000 DT\n      - button \"Ajouter au panier\"\n    - article:\n      - link \"PAQUET GANTS LATEX LEGEREMENT POUDRE TAILLE M\":\n        - /url: /produit/UUQE-15E91C03\n        - img \"PAQUET GANTS LATEX LEGEREMENT POUDRE TAILLE M SANS MARQUE — Randz Medical Tunisie\"\n        - img \"MY\"\n      - paragraph: SANS MARQUE\n      - paragraph: \"Réf: UUQE-15E91C03\"\n      - heading \"PAQUET GANTS LATEX LEGEREMENT POUDRE TAILLE M\" [level=3]:\n        - link \"PAQUET GANTS LATEX LEGEREMENT POUDRE TAILLE M\":\n          - /url: /produit/UUQE-15E91C03\n      - text: En stock 17,000 DT\n      - button \"Ajouter au panier\"\n    - article:\n      - link \"PAQUET GANTS NITRILE NOIR TAILLE M\":\n        - /url: /produit/UUQE-76CFD832\n        - img \"PAQUET GANTS NITRILE NOIR TAILLE M SANS MARQUE — Randz Medical Tunisie\"\n        - img \"MY\"\n      - paragraph: SANS MARQUE\n      - paragraph: \"Réf: UUQE-76CFD832\"\n      - heading \"PAQUET GANTS NITRILE NOIR TAILLE M\" [level=3]:\n        - link \"PAQUET GANTS NITRILE NOIR TAILLE M\":\n          - /url: /produit/UUQE-76CFD832\n      - text: En stock 17,800 DT\n      - button \"Ajouter au panier\"\n    - article:\n      - link \"MASQUE KN95\":\n        - /url: /produit/UUQE-17DE4CB7\n        - img \"MASQUE KN95 SANS MARQUE — Randz Medical Tunisie\"\n        - button \"Ajouter aux favoris\"\n      - paragraph: SANS MARQUE\n      - paragraph: \"Réf: UUQE-17DE4CB7\"\n      - heading \"MASQUE KN95\" [level=3]:\n        - link \"MASQUE KN95\":\n          - /url: /produit/UUQE-17DE4CB7\n      - text: En stock 2,500 DT\n      - button \"Ajouter au panier\"\n  - paragraph: Offres du moment\n  - heading \"Ce qu'on a en promo en ce moment\" [level=2]\n  - paragraph: Des prix réduits sur du vrai matériel — jusqu'à épuisement du stock, alors ne tardez pas trop.\n  - link \"Voir toutes les promos\":\n    - /url: /catalogue?promo=1\n  - region \"Produits défilables\":\n    - article:\n      - link \"10 SAC DE CANULES D'ASPIRATION\":\n        - /url: /produit/Ca\n        - img \"10 SAC DE CANULES D'ASPIRATION EMC — Randz Medical Tunisie\"\n        - text: Promotion\n        - img \"IT\"\n      - paragraph: EMC\n      - paragraph: \"Réf: Ca\"\n      - heading \"10 SAC DE CANULES D'ASPIRATION\" [level=3]:\n        - link \"10 SAC DE CANULES D'ASPIRATION\":\n          - /url: /produit/Ca\n      - text: En stock 97,500 DT 130,000 DT -25%\n      - button \"Ajouter au panier\"\n    - article:\n      - link \"SCANNER INTRAORAL HELIOS 500\":\n        - /url: /produit/HELIOS%20500\n        - img \"SCANNER INTRAORAL HELIOS 500 EIGHTEETH — Randz Medical Tunisie\"\n        - text: Promotion\n        - button \"Ajouter aux favoris\"\n      - text: Livraison gratuite\n      - paragraph: EIGHTEETH\n      - paragraph: \"Réf: HELIOS 500\"\n      - heading \"SCANNER INTRAORAL HELIOS 500\" [level=3]:\n        - link \"SCANNER INTRAORAL HELIOS 500\":\n          - /url: /produit/HELIOS%20500\n      - text: En stock 14 400,000 DT 18 000,000 DT -20%\n      - button \"Ajouter au panier\"\n    - article:\n      - link \"AMALGAMATEUR\":\n        - /url: /produit/BD008\n        - img \"AMALGAMATEUR WISEDENT — Randz Medical Tunisie\"\n        - text: Promotion\n        - img \"CN\"\n      - text: Livraison gratuite\n      - paragraph: WISEDENT\n      - paragraph: \"Réf: BD008\"\n      - heading \"AMALGAMATEUR\" [level=3]:\n        - link \"AMALGAMATEUR\":\n          - /url: /produit/BD008\n      - text: En stock 520,000 DT 650,000 DT -20%\n      - button \"Ajouter au panier\"\n    - article:\n      - link \"GAINE DE STERILISATION 7,5cm x 200m\":\n        - /url: /produit/Gs75\n        - img \"GAINE DE STERILISATION 7,5cm x 200m EMC — Randz Medical Tunisie\"\n        - text: Promotion\n        - img \"IT\"\n      - paragraph: EMC\n      - paragraph: \"Réf: Gs75\"\n      - heading \"GAINE DE STERILISATION 7,5cm x 200m\" [level=3]:\n        - link \"GAINE DE STERILISATION 7,5cm x 200m\":\n          - /url: /produit/Gs75\n      - text: En stock 46,750 DT 55,000 DT -15%\n      - button \"Ajouter au panier\"\n    - article:\n      - link \"GAINE DE STERILISATION 15cm x 200m\":\n        - /url: /produit/Gs15\n        - img \"GAINE DE STERILISATION 15cm x 200m EMC — Randz Medical Tunisie\"\n        - text: Promotion\n        - img \"IT\"\n      - paragraph: EMC\n      - paragraph: \"Réf: Gs15\"\n      - heading \"GAINE DE STERILISATION 15cm x 200m\" [level=3]:\n        - link \"GAINE DE STERILISATION 15cm x 200m\":\n          - /url: /produit/Gs15\n      - text: En stock 93,500 DT 110,000 DT -15%\n      - button \"Ajouter au panier\"\n    - article:\n      - link \"GAINE DE STERILISATION 25cm x 200m\":\n        - /url: /produit/Gs25\n        - img \"GAINE DE STERILISATION 25cm x 200m EMC — Randz Medical Tunisie\"\n        - text: Promotion\n        - img \"IT\"\n      - paragraph: EMC\n      - paragraph: \"Réf: Gs25\"\n      - heading \"GAINE DE STERILISATION 25cm x 200m\" [level=3]:\n        - link \"GAINE DE STERILISATION 25cm x 200m\":\n          - /url: /produit/Gs25\n      - text: En stock 136,000 DT 160,000 DT -15%\n      - button \"Ajouter au panier\"\n    - article:\n      - link \"GAINE DE STERILISATION 10cm x 200m\":\n        - /url: /produit/Gs10\n        - img \"GAINE DE STERILISATION 10cm x 200m EMC — Randz Medical Tunisie\"\n        - text: Promotion\n        - img \"IT\"\n      - paragraph: EMC\n      - paragraph: \"Réf: Gs10\"\n      - heading \"GAINE DE STERILISATION 10cm x 200m\" [level=3]:\n        - link \"GAINE DE STERILISATION 10cm x 200m\":\n          - /url: /produit/Gs10\n      - text: En stock 55,250 DT 65,000 DT -15%\n      - button \"Ajouter au panier\"\n    - article:\n      - link \"GAINE DE STERILISATION 20cm x 200m\":\n        - /url: /produit/Gs20\n        - img \"GAINE DE STERILISATION 20cm x 200m EMC — Randz Medical Tunisie\"\n        - text: Promotion\n        - img \"IT\"\n      - paragraph: EMC\n      - paragraph: \"Réf: Gs20\"\n      - heading \"GAINE DE STERILISATION 20cm x 200m\" [level=3]:\n        - link \"GAINE DE STERILISATION 20cm x 200m\":\n          - /url: /produit/Gs20\n      - text: En stock 119,000 DT 140,000 DT -15%\n      - button \"Ajouter au panier\"\n    - article:\n      - link \"DETARTREUR ULTRASONIQUE DS7+\":\n        - /url: /produit/DETRAF\n        - img \"DETARTREUR ULTRASONIQUE DS7+ REFINE — Randz Medical Tunisie\"\n        - text: Promotion\n        - button \"Ajouter aux favoris\"\n      - text: Livraison gratuite\n      - paragraph: REFINE\n      - paragraph: \"Réf: DETRAF\"\n      - heading \"DETARTREUR ULTRASONIQUE DS7+\" [level=3]:\n        - link \"DETARTREUR ULTRASONIQUE DS7+\":\n          - /url: /produit/DETRAF\n      - text: En stock 1 154,700 DT 1 283,000 DT -10%\n      - button \"Ajouter au panier\"\n    - article:\n      - link \"CHAMPS PATIENT 500PCS\":\n        - /url: /produit/Cp500\n        - img \"CHAMPS PATIENT 500PCS EMC — Randz Medical Tunisie\"\n        - text: Promotion\n        - img \"IT\"\n      - paragraph: EMC\n      - paragraph: \"Réf: Cp500\"\n      - heading \"CHAMPS PATIENT 500PCS\" [level=3]:\n        - link \"CHAMPS PATIENT 500PCS\":\n          - /url: /produit/Cp500\n      - text: En stock 76,000 DT 80,000 DT -5%\n      - button \"Ajouter au panier\"\n  - paragraph: Confiance\n  - heading \"Nos marques partenaires\" [level=2]\n  - paragraph: Nous distribuons les références reconnues du secteur médical et dentaire.\n  - list:\n    - listitem:\n      - link \"TECHIM TECHIM\":\n        - /url: /catalogue?marqueId=140\n        - img \"TECHIM\"\n        - text: TECHIM\n    - listitem:\n      - link \"SHOFU SHOFU\":\n        - /url: /catalogue?marqueId=139\n        - img \"SHOFU\"\n        - text: SHOFU\n    - listitem:\n      - link \"WHITESMILE WHITESMILE\":\n        - /url: /catalogue?marqueId=138\n        - img \"WHITESMILE\"\n        - text: WHITESMILE\n    - listitem:\n      - link \"COLTENE COLTENE\":\n        - /url: /catalogue?marqueId=137\n        - img \"COLTENE\"\n        - text: COLTENE\n    - listitem:\n      - link \"EKSEN EKSEN\":\n        - /url: /catalogue?marqueId=136\n        - img \"EKSEN\"\n        - text: EKSEN\n    - listitem",
   "interactiveElements": [
     {
       "tag": "a",
@@ -21,8 +21,8 @@
     },
     {
       "tag": "a",
-      "name": "+216 28 113 131",
-      "href": "tel:+21628113131"
+      "name": "28113131",
+      "href": "tel:28113131"
     },
     {
       "tag": "button",
@@ -36,7 +36,7 @@
     },
     {
       "tag": "a",
-      "name": "RZMedical — Accueil",
+      "name": "RANDZ Medical — Accueil",
       "href": "/"
     },
     {
@@ -100,201 +100,213 @@
     },
     {
       "tag": "a",
-      "name": "B\nBAUSCH",
-      "href": "/catalogue?marqueId=8"
+      "name": "TECHIM",
+      "href": "/catalogue?marqueId=140"
     },
     {
       "tag": "a",
-      "name": "V\nVOCO",
-      "href": "/catalogue?marqueId=7"
+      "name": "SHOFU",
+      "href": "/catalogue?marqueId=139"
     },
     {
       "tag": "a",
-      "name": "K\nKERR",
-      "href": "/catalogue?marqueId=6"
+      "name": "WHITESMILE",
+      "href": "/catalogue?marqueId=138"
     },
     {
       "tag": "a",
-      "name": "D\nDENTLUX",
-      "href": "/catalogue?marqueId=5"
+      "name": "COLTENE",
+      "href": "/catalogue?marqueId=137"
     },
     {
       "tag": "a",
-      "name": "D\nDENTEX",
-      "href": "/catalogue?marqueId=4"
+      "name": "EKSEN",
+      "href": "/catalogue?marqueId=136"
     },
     {
       "tag": "a",
-      "name": "R\nROSSMAX",
-      "href": "/catalogue?marqueId=3"
+      "name": "BILKIM",
+      "href": "/catalogue?marqueId=135"
     },
     {
       "tag": "a",
-      "name": "B\nBEURER",
-      "href": "/catalogue?marqueId=2"
+      "name": "4TEK",
+      "href": "/catalogue?marqueId=127"
     },
     {
       "tag": "a",
-      "name": "O\nOMRON",
-      "href": "/catalogue?marqueId=1"
+      "name": "MDC DENTAL",
+      "href": "/catalogue?marqueId=113"
     },
     {
       "tag": "a",
-      "name": "Se connecter / S'inscrire",
-      "href": "/connexion"
-    },
-    {
-      "tag": "button",
-      "type": "button",
-      "name": "Panier"
+      "name": "TEHNO DENT",
+      "href": "/catalogue?marqueId=112"
     },
     {
       "tag": "a",
-      "name": "À propos",
-      "href": "/a-propos"
+      "name": "DISPOTECH",
+      "href": "/catalogue?marqueId=111"
     },
     {
       "tag": "a",
-      "name": "Contact",
-      "href": "/support"
-    },
-    {
-      "tag": "h1",
-      "name": "L'excellence médicale,\nà portée de votre cabinet."
+      "name": "BIOLOREN",
+      "href": "/catalogue?marqueId=109"
     },
     {
       "tag": "a",
-      "name": "Explorer le catalogue",
-      "href": "/catalogue"
+      "name": "DR.SCHUMACHER",
+      "href": "/catalogue?marqueId=103"
     },
     {
       "tag": "a",
-      "name": "+216 28 113 131",
-      "href": "tel:+21628113131"
-    },
-    {
-      "tag": "h2",
-      "name": "Nouveautés"
+      "name": "CUTANPLAST",
+      "href": "/catalogue?marqueId=101"
     },
     {
       "tag": "a",
-      "name": "Voir tout",
-      "href": "/catalogue?filter=new"
+      "name": "IVOCLAR VIVADENT",
+      "href": "/catalogue?marqueId=100"
     },
     {
       "tag": "a",
-      "name": "Papier articulating bleu 50µm",
-      "href": "/produit/RZM-DENT-ARTICULATE"
-    },
-    {
-      "tag": "button",
-      "name": "Ajouter aux favoris"
-    },
-    {
-      "tag": "h3",
-      "name": "Papier articulating bleu 50µm"
+      "name": "COTISEN",
+      "href": "/catalogue?marqueId=97"
     },
     {
       "tag": "a",
-      "name": "Papier articulating bleu 50µm",
-      "href": "/produit/RZM-DENT-ARTICULATE"
-    },
-    {
-      "tag": "button",
-      "type": "button",
-      "name": "Ajouter au panier"
+      "name": "ZHERMACK",
+      "href": "/catalogue?marqueId=94"
     },
     {
       "tag": "a",
-      "name": "PROMOTION",
-      "href": "/produit/RZM-BEU-PO30"
-    },
-    {
-      "tag": "button",
-      "name": "Ajouter aux favoris"
-    },
-    {
-      "tag": "h3",
-      "name": "Oxymètre de pouls Beurer PO 30"
+      "name": "WORLD WORK",
+      "href": "/catalogue?marqueId=93"
     },
     {
       "tag": "a",
-      "name": "Oxymètre de pouls Beurer PO 30",
-      "href": "/produit/RZM-BEU-PO30"
-    },
-    {
-      "tag": "button",
-      "type": "button",
-      "name": "Ajouter au panier"
+      "name": "WOODPECKER",
+      "href": "/catalogue?marqueId=92"
     },
     {
       "tag": "a",
-      "name": "PROMOTION",
-      "href": "/produit/RZM-OMR-COMPLETE"
-    },
-    {
-      "tag": "button",
-      "name": "Ajouter aux favoris"
-    },
-    {
-      "tag": "h3",
-      "name": "OMRON Complete 2-en-1"
+      "name": "WERDENTA",
+      "href": "/catalogue?marqueId=91"
     },
     {
       "tag": "a",
-      "name": "OMRON Complete 2-en-1",
-      "href": "/produit/RZM-OMR-COMPLETE"
-    },
-    {
-      "tag": "button",
-      "type": "button",
-      "name": "Ajouter au panier"
+      "name": "VLADMIVA",
+      "href": "/catalogue?marqueId=90"
     },
     {
       "tag": "a",
-      "name": "PROMOTION",
-      "href": "/produit/RZM-OMR-M7AFIB"
-    },
-    {
-      "tag": "button",
-      "name": "Ajouter aux favoris"
-    },
-    {
-      "tag": "h3",
-      "name": "Tensiomètre OMRON M7 Intelli IT AFib"
+      "name": "VITA",
+      "href": "/catalogue?marqueId=89"
     },
     {
       "tag": "a",
-      "name": "Tensiomètre OMRON M7 Intelli IT AFib",
-      "href": "/produit/RZM-OMR-M7AFIB"
-    },
-    {
-      "tag": "button",
-      "type": "button",
-      "name": "Ajouter au panier"
+      "name": "VDW",
+      "href": "/catalogue?marqueId=88"
     },
     {
       "tag": "a",
-      "name": "PROMOTION",
-      "href": "/produit/RZM-OMR-M2CONNECT"
-    },
-    {
-      "tag": "button",
-      "name": "Ajouter aux favoris"
-    },
-    {
-      "tag": "h3",
-      "name": "Tensiomètre OMRON M2+ Connect"
+      "name": "VANNINI DENTAL",
+      "href": "/catalogue?marqueId=87"
     },
     {
       "tag": "a",
-      "name": "Tensiomètre OMRON M2+ Connect",
-      "href": "/produit/RZM-OMR-M2CONNECT"
+      "name": "TRIDENT",
+      "href": "/catalogue?marqueId=86"
     },
     {
-      "tag": "button",
-      "type": "button",
-      "name": "Ajouter au panier"
+      "tag": "a",
+      "name": "TOR VM",
+      "href": "/catalogue?marqueId=85"
+    },
+    {
+      "tag": "a",
+      "name": "THOMASS",
+      "href": "/catalogue?marqueId=84"
+    },
+    {
+      "tag": "a",
+      "name": "SURGIDENT",
+      "href": "/catalogue?marqueId=83"
+    },
+    {
+      "tag": "a",
+      "name": "STODERMA LABORATOIRE",
+      "href": "/catalogue?marqueId=82"
+    },
+    {
+      "tag": "a",
+      "name": "SSWHITE",
+      "href": "/catalogue?marqueId=81"
+    },
+    {
+      "tag": "a",
+      "name": "SPIDENT",
+      "href": "/catalogue?marqueId=80"
+    },
+    {
+      "tag": "a",
+      "name": "SIGER",
+      "href": "/catalogue?marqueId=79"
+    },
+    {
+      "tag": "a",
+      "name": "SEPTANIL",
+      "href": "/catalogue?marqueId=78"
+    },
+    {
+      "tag": "a",
+      "name": "SAESHIN",
+      "href": "/catalogue?marqueId=77"
+    },
+    {
+      "tag": "a",
+      "name": "RITTER",
+      "href": "/catalogue?marqueId=76"
+    },
+    {
+      "tag": "a",
+      "name": "PROMEDICA",
+      "href": "/catalogue?marqueId=75"
+    },
+    {
+      "tag": "a",
+      "name": "PRIME DENTAL",
+      "href": "/catalogue?marqueId=74"
+    },
+    {
+      "tag": "a",
+      "name": "PRIME",
+      "href": "/catalogue?marqueId=73"
+    },
+    {
+      "tag": "a",
+      "name": "PREVEST DENPRO",
+      "href": "/catalogue?marqueId=72"
+    },
+    {
+      "tag": "a",
+      "name": "PEARL ENDOPIA",
+      "href": "/catalogue?marqueId=71"
+    },
+    {
+      "tag": "a",
+      "name": "PD DENTAL",
+      "href": "/catalogue?marqueId=70"
+    },
+    {
+      "tag": "a",
+      "name": "PARACHMIC",
+      "href": "/catalogue?marqueId=69"
+    },
+    {
+      "tag": "a",
+      "name": "ORODEKA",
+      "href": "/catalogue?marqueId=68"
     }
   ]
 }

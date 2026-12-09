@@ -65,15 +65,20 @@ def heal_test(
         else "Contexte non disponible"
     )
 
+    numbered_code = "\n".join(
+        f"{idx:3d} | {line}" for idx, line in enumerate(test_code.splitlines(), start=1)
+    )
+
     template = HEAL_PROMPT_PATH.read_text(encoding="utf-8")
     user_prompt = _render(
         template,
         {
             "parcours_id": parcours["id"],
             "titre": parcours["titre"],
+            "route": parcours.get("route", "/"),
             "description": parcours["description"],
             "diagnosis_json": json.dumps(diagnosis.to_dict(), ensure_ascii=False, indent=2),
-            "test_code": test_code,
+            "test_code": numbered_code,
             "errors_summary": "\n---\n".join(errors_parts)[:3000],
             "fresh_context": fresh_context,
         },
