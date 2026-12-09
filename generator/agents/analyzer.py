@@ -45,14 +45,33 @@ def _node_cmd() -> str:
 
 
 def analyze_page(parcours: dict[str, Any], *, refresh: bool = False) -> PageAnalysis:
-    """Charge ou rafraîchit le snapshot ARIA + éléments interactifs d'un parcours."""
+    """Charge ou rafraîchit le snapshot ARIA + éléments interactifs d'un parcours ou d'une URL libre."""
     parcours_id = parcours["id"]
     app = parcours["app"]
-    context_file = CONTEXT_DIR / app / f"{parcours_id}.json"
+    custom_url = parcours.get("custom_url")
+    auth = parcours.get("auth", "none")
+
+    if custom_url:
+        context_file = CONTEXT_DIR / "custom" / f"{parcours_id}.json"
+        cmd = [
+            _node_cmd(),
+            str(EXTRACTOR_SCRIPT),
+            "--url",
+            str(custom_url),
+            "--app",
+            app,
+            "--auth",
+            auth,
+            "--out",
+            str(context_file),
+        ]
+    else:
+        context_file = CONTEXT_DIR / app / f"{parcours_id}.json"
+        cmd = [_node_cmd(), str(EXTRACTOR_SCRIPT), "--ids", parcours_id]
 
     if refresh or not context_file.exists():
         proc = subprocess.run(
-            [_node_cmd(), str(EXTRACTOR_SCRIPT), "--ids", parcours_id],
+            cmd,
             cwd=ROOT_DIR,
             capture_output=True,
             text=True,

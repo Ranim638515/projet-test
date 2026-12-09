@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI E2E Test Studio — Pipeline 6 Agents</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --muted: #64748b;
+      --primary: #0d9488;
+      --primary-hover: #0f766e;
+      --primary-soft: #f0fdfa;
+      --ok: #16a34a;
+      --ok-soft: #f0fdf4;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --err: #dc2626;
+      --err-soft: #fef2f2;
+      --info: #2563eb;
+      --info-soft: #eff6ff;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0d9488, #0284c7);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      letter-spacing: 0.5px;
+      box-shadow: 0 2px 6px rgba(13, 148, 136, 0.25);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .brand p {
+      margin: 1px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .header-status {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--muted);
+      flex-shrink: 0;
+    }
+    .dot.up { background: var(--ok); }
+    .dot.down { background: var(--err); }
+    .dot.warn { background: var(--warn); }
+
+    main {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 22px 28px 44px;
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 1060px) {
+      main { grid-template-columns: 1fr; padding: 16px; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      margin: 0 0 14px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .step-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary-hover);
+      background: var(--primary-soft);
+      border: 1px solid #99f6e4;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-right: 6px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin: 12px 0 5px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 13px;
+      font-family: inherit;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 7px;
+    }
+
+    .chip {
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .chip:hover {
+      border-color: var(--primary);
+      color: var(--primary-hover);
+      background: var(--primary-soft);
+    }
+
+    .row2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      margin-top: 18px;
+      width: 100%;
+      padding: 12px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      border: none;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #0d9488, #0f766e);
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(13, 148, 136, 0.28);
+      transition: transform 0.1s, opacity 0.15s;
+    }
+
+    .btn-primary:hover { opacity: 0.94; }
+    .btn-primary:active { transform: translateY(1px); }
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-secondary {
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary-hover);
+      background: var(--primary-soft);
+    }
+
+    .alert-warn {
+      background: var(--warn-soft);
+      border: 1px solid #fde68a;
+      color: #92400e;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .url-feedback {
+      font-size: 11.5px;
+      margin-top: 5px;
+      min-height: 16px;
+      color: var(--muted);
+    }
+
+    /* 6-agent pipeline cards */
+    .agents-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 780px) {
+      .agents-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .agent-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 11px 12px;
+      transition: all 0.2s;
+    }
+
+    .agent-box.running {
+      background: var(--info-soft);
+      border-color: #bfdbfe;
+      border-top-color: var(--info);
+    }
+    .agent-box.passed {
+      background: var(--ok-soft);
+      border-color: #bbf7d0;
+      border-top-color: var(--ok);
+    }
+    .agent-box.warning {
+      background: var(--warn-soft);
+      border-color: #fde68a;
+      border-top-color: var(--warn);
+    }
+    .agent-box.failed, .agent-box.blocked {
+      background: var(--err-soft);
+      border-color: #fecaca;
+      border-top-color: var(--err);
+    }
+
+    .agent-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #475569;
+      text-transform: uppercase;
+    }
+    .running .badge { background: #dbeafe; color: #1d4ed8; }
+    .passed .badge { background: #dcfce7; color: #15803d; }
+    .warning .badge { background: #fef3c7; color: #b45309; }
+    .failed .badge, .blocked .badge { background: #fee2e2; color: #b91c1c; }
+
+    .agent-msg {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      word-break: break-word;
+    }
+
+    .metrics-bar {
+      display: none;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .kpi {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .kpi strong { color: var(--text); }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .split { grid-template-columns: 1fr; }
+    }
+
+    .subbox {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      min-height: 92px;
+      max-height: 210px;
+      overflow: auto;
+      white-space: pre-wrap;
+    }
+
+    .log-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 12px;
+      color: var(--text);
+      max-height: 200px;
+      overflow: auto;
+    }
+
+    .log-line { margin-bottom: 4px; }
+    .log-line strong { color: var(--primary-hover); }
+
+    pre.code-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 12.2px;
+      color: #0f172a;
+      max-height: 280px;
+      overflow: auto;
+      margin: 0;
+      white-space: pre-wrap;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--muted);
+      background: var(--surface-soft);
+    }
+
+    tr:hover td { background: var(--surface-soft); }
+
+    .status-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .st-pass { background: #dcfce7; color: #15803d; }
+    .st-fail { background: #fee2e2; color: #b91c1c; }
+    .st-block { background: #fef3c7; color: #b45309; }
+
+    code {
+      font-family: "Consolas", monospace;
+      font-size: 11.5px;
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-icon">E2E</div>
+      <div>
+        <h1>AI E2E Test Studio</h1>
+        <p>Génération, validation et auto-réparation Playwright par 6 agents IA (Groq)</p>
+      </div>
+    </div>
+    <div class="header-status">
+      <span class="pill"><span id="dot-target" class="dot"></span> <span id="target-label">URL cible : non vérifiée</span></span>
+      <span class="pill"><span id="dot-groq" class="dot"></span> <span id="groq-label">Groq API</span></span>
+      <button class="btn-secondary" type="button" onclick="refreshAll()">Actualiser</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Colonne gauche : Formulaire générique -->
+    <section class="card">
+      <h2 class="card-title"><span><span class="step-tag">CONFIG</span> Application cible &amp; Scénario</span></h2>
+
+      <div id="groq-alert" class="alert-warn">
+        Clé <code>GROQ_API_KEY</code> absente dans <code>.env</code>. Copiez <code>.env.example</code> vers <code>.env</code> et renseignez votre clé Groq.
+      </div>
+
+      <label for="urlInput">URL de l'application web à tester (locale ou distante)</label>
+      <div class="input-row">
+        <input id="urlInput" type="url" value="http://localhost:3000" placeholder="http://localhost:3000 ou https://..." />
+        <button class="btn-secondary" type="button" onclick="checkTargetUrl()">Tester URL</button>
+      </div>
+      <div id="urlFeedback" class="url-feedback">Entrez n'importe quelle URL web (React, Next.js, Angular, etc.).</div>
+
+      <div class="chips">
+        <button class="chip" type="button" onclick="setQuickUrl('http://localhost:3000', 'none')">Local :3000</button>
+        <button class="chip" type="button" onclick="setQuickUrl('http://localhost:3001', 'none')">Local :3001</button>
+        <button class="chip" type="button" onclick="setQuickUrl('http://localhost:5173', 'none')">Vite :5173</button>
+        <button class="chip" type="button" onclick="setQuickUrl('https://demo.playwright.dev/todomvc', 'none')">Démo TodoMVC</button>
+      </div>
+
+      <label for="objectiveInput">Scénario / Objectif du test E2E</label>
+      <textarea id="objectiveInput" placeholder="Ex: Vérifier que la page d'accueil charge, saisir un élément ou naviguer vers le catalogue et vérifier l'affichage principal."></textarea>
+
+      <div id="presetsWrap">
+        <label for="parcoursSelect">Modèle de parcours enregistré (optionnel)</label>
+        <select id="parcoursSelect" onchange="onParcoursChange()">
+          <option value="">-- Parcours libre sur l'URL saisie --</option>
+        </select>
+      </div>
+
+      <div class="row2">
+        <div>
+          <label for="authSelect">Session / Authentification</label>
+          <select id="authSelect">
+            <option value="none" selected>Accès public (aucune)</option>
+            <option value="client">Session client (rz_token)</option>
+            <option value="admin">Session admin (rzm_token)</option>
+          </select>
+        </div>
+        <div>
+          <label for="modeSelect">Stratégie de génération</label>
+          <select id="modeSelect">
+            <option value="v2_robuste">v2_robuste (6 agents + ARIA)</option>
+            <option value="v1_naif">v1_naif (baseline naïve)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row2">
+        <div>
+          <label for="healSelect">Max réparations Self-Healing</label>
+          <select id="healSelect">
+            <option value="3" selected>3 itérations (recommandé)</option>
+            <option value="2">2 itérations</option>
+            <option value="1">1 itération</option>
+            <option value="0">0 (sans réparation)</option>
+          </select>
+        </div>
+        <div>
+          <label for="modelInput">Modèle Groq</label>
+          <input id="modelInput" list="groqModels" type="text" value="openai/gpt-oss-120b" />
+          <datalist id="groqModels">
+            <option value="openai/gpt-oss-120b"></option>
+            <option value="openai/gpt-oss-20b"></option>
+            <option value="qwen/qwen3.8-27b"></option>
+          </datalist>
+        </div>
+      </div>
+
+      <button id="execBtn" class="btn-primary" type="button" onclick="executePipeline()">
+        ▶ Exécuter tous les agents
+      </button>
+    </section>
+
+    <!-- Colonne droite : Suivi temps réel -->
+    <section style="display: flex; flex-direction: column; gap: 18px;">
+      <div class="card">
+        <h2 class="card-title"><span><span class="step-tag">PIPELINE</span> Suivi en direct des 6 Agents</span></h2>
+
+        <div class="agents-grid" id="agentsGrid"></div>
+        <div id="metricsBar" class="metrics-bar"></div>
+
+        <div class="split">
+          <div>
+            <label style="margin-top: 0;">Audit de Agent Test Reviewer (teste le test)</label>
+            <div id="reviewBox" class="subbox">En attente d'exécution...</div>
+          </div>
+          <div>
+            <label style="margin-top: 0;">Diagnostic de Agent Debugger</label>
+            <div id="debugBox" class="subbox">Aucun échec diagnostiqué pour le moment.</div>
+          </div>
+        </div>
+
+        <label>Journal d'exécution en direct</label>
+        <div id="logsBox" class="log-box">Prêt. Saisissez une URL et cliquez sur « Exécuter tous les agents ».</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="margin-bottom: 10px;">
+          <span><span class="step-tag">CODE</span> Script Playwright généré / réparé (<code>.spec.ts</code>)</span>
+          <button id="copyBtn" class="btn-secondary" type="button" onclick="copyCode()">Copier le code</button>
+        </div>
+        <pre id="codeBox" class="code-box">// Le script TypeScript généré apparaîtra ici.</pre>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="margin-bottom: 10px;">
+          <span><span class="step-tag">HISTORIQUE</span> Dernières exécutions</span>
+          <button class="btn-secondary" type="button" onclick="loadRuns()">Rafraîchir</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Cible / Parcours</th>
+              <th>Mode</th>
+              <th>Reviewer</th>
+              <th>Statut</th>
+              <th>Réparations</th>
+              <th>Tokens</th>
+              <th>Durée</th>
+            </tr>
+          </thead>
+          <tbody id="runsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const AGENT_META = [
+      { key: "analyzer", title: "1. Analyzer", desc: "Extrait DOM & ARIA de l'URL" },
+      { key: "test_generator", title: "2. Test Generator", desc: "Génère le script Playwright" },
+      { key: "test_reviewer", title: "3. Test Reviewer", desc: "Teste & audite le script" },
+      { key: "executor", title: "4. Executor", desc: "Compile & lance Playwright" },
+      { key: "debugger", title: "5. Debugger", desc: "Classe erreur vs vrai bug" },
+      { key: "self_healing", title: "6. Self-Healing", desc: "Répare si autorisé" },
+    ];
+
+    let parcoursList = [];
+    let pollTimer = null;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function renderAgents(agentsState) {
+      const grid = document.getElementById("agentsGrid");
+      grid.innerHTML = AGENT_META.map((a) => {
+        const st = (agentsState && agentsState[a.key]) || { status: "idle", message: a.desc };
+        return `
+          <div class="agent-box ${st.status}">
+            <div class="agent-head">
+              <span>${a.title}</span>
+              <span class="badge">${st.status}</span>
+            </div>
+            <div class="agent-msg">${escapeHtml(st.message || a.desc)}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function checkTargetUrl() {
+      const url = document.getElementById("urlInput").value.trim();
+      const dot = document.getElementById("dot-target");
+      const label = document.getElementById("target-label");
+      const fb = document.getElementById("urlFeedback");
+      if (!url) return;
+
+      fb.textContent = "Vérification de l'accessibilité...";
+      try {
+        const res = await fetch(`/api/check-url?url=${encodeURIComponent(url)}`);
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "URL invalide");
+
+        if (data.up) {
+          dot.className = "dot up";
+          label.textContent = `URL en ligne (HTTP ${data.status_code})`;
+          fb.style.color = "#15803d";
+          fb.textContent = `✅ Accessible : ${data.url} (HTTP ${data.status_code})`;
+        } else {
+          dot.className = "dot down";
+          label.textContent = "URL inaccessible";
+          fb.style.color = "#b91c1c";
+          fb.textContent = `❌ Inaccessible : ${data.error || "vérifiez que l'application est démarrée"}`;
+        }
+      } catch (err) {
+        dot.className = "dot down";
+        label.textContent = "URL invalide";
+        fb.style.color = "#b91c1c";
+        fb.textContent = err.message;
+      }
+    }
+
+    async function refreshStatus() {
+      const res = await fetch("/api/status");
+      const data = await res.json();
+
+      document.getElementById("dot-groq").className = "dot " + (data.groq_configured ? "up" : "warn");
+      document.getElementById("groq-label").textContent = data.groq_configured
+        ? `Groq prêt (${data.groq_model})`
+        : "Groq non configuré";
+      document.getElementById("groq-alert").style.display = data.groq_configured ? "none" : "block";
+      if (data.groq_model) {
+        document.getElementById("modelInput").value = data.groq_model;
+      }
+
+      parcoursList = data.parcours || [];
+      const wrap = document.getElementById("presetsWrap");
+      if (!parcoursList.length) {
+        wrap.style.display = "none";
+      } else {
+        wrap.style.display = "block";
+        const select = document.getElementById("parcoursSelect");
+        const current = select.value;
+        select.innerHTML = '<option value="">-- Parcours libre sur l\'URL saisie --</option>' +
+          parcoursList.map((p) => `<option value="${p.id}">[${p.id}] ${p.titre} (${p.route})</option>`).join("");
+        select.value = current;
+      }
+    }
+
+    async function refreshAll() {
+      await refreshStatus();
+      await checkTargetUrl();
+      await loadRuns();
+    }
+
+    function setQuickUrl(url, auth) {
+      document.getElementById("parcoursSelect").value = "";
+      document.getElementById("urlInput").value = url;
+      document.getElementById("authSelect").value = auth;
+      checkTargetUrl();
+    }
+
+    function onParcoursChange() {
+      const id = document.getElementById("parcoursSelect").value;
+      const p = parcoursList.find((item) => item.id === id);
+      if (!p) return;
+      const base = p.app === "admin" ? "http://localhost:3001" : "http://localhost:3000";
+      document.getElementById("urlInput").value = base + p.route;
+      document.getElementById("objectiveInput").value = p.description;
+      document.getElementById("authSelect").value = p.auth || "none";
+      checkTargetUrl();
+    }
+
+    async function executePipeline() {
+      const btn = document.getElementById("execBtn");
+      btn.disabled = true;
+      btn.textContent = "⏳ Exécution des 6 agents en cours...";
+      document.getElementById("metricsBar").style.display = "none";
+      document.getElementById("reviewBox").textContent = "Audit en attente...";
+      document.getElementById("debugBox").textContent = "Aucun échec diagnostiqué pour le moment.";
+      document.getElementById("logsBox").textContent = "Démarrage du pipeline...";
+      renderAgents(null);
+
+      const url = document.getElementById("urlInput").value.trim();
+      const parcours_id = document.getElementById("parcoursSelect").value || null;
+      const objective = document.getElementById("objectiveInput").value.trim();
+      const auth = document.getElementById("authSelect").value;
+      const mode = document.getElementById("modeSelect").value;
+      const max_heal = Number(document.getElementById("healSelect").value);
+      const model = document.getElementById("modelInput").value.trim() || null;
+
+      try {
+        const res = await fetch("/api/execute", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url, objective, parcours_id, auth, mode, max_heal, model }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Erreur de lancement");
+        pollJob(data.job_id);
+      } catch (err) {
+        document.getElementById("logsBox").textContent = "Erreur : " + err.message;
+        btn.disabled = false;
+        btn.textContent = "▶ Exécuter tous les agents";
+      }
+    }
+
+    function pollJob(jobId) {
+      if (pollTimer) clearInterval(pollTimer);
+      pollTimer = setInterval(async () => {
+        try {
+          const res = await fetch(`/api/jobs/${jobId}`);
+          const job = await res.json();
+          renderAgents(job.agents);
+
+          if (job.events && job.events.length) {
+            const box = document.getElementById("logsBox");
+            box.innerHTML = job.events
+              .map((ev) => {
+                const who = ev.agent ? `[${ev.agent}]` : `[${ev.type}]`;
+                return `<div class="log-line"><strong>${escapeHtml(who)}</strong> ${escapeHtml(ev.message || "")}</div>`;
+              })
+              .join("");
+            box.scrollTop = box.scrollHeight;
+          }
+
+          if (job.review) {
+            const r = job.review;
+            document.getElementById("reviewBox").textContent =
+              `Score : ${r.score}/100 (${r.approved ? "Approuvé" : "À corriger"})\n` +
+              `Contrôles : ${JSON.stringify(r.checks)}\n` +
+              `Défauts : ${(r.issues && r.issues.length) ? r.issues.join(" ; ") : "Aucun"}`;
+          }
+
+          if (job.diagnosis) {
+            const d = job.diagnosis;
+            document.getElementById("debugBox").textContent =
+              `Catégorie : ${d.category} | can_heal : ${d.can_heal}\n` +
+              `Cause : ${d.root_cause}\n` +
+              `Action : ${d.fix_instructions}`;
+          }
+
+          if (job.code) {
+            document.getElementById("codeBox").textContent = job.code;
+          }
+
+          if (job.status === "completed" || job.status === "error") {
+            clearInterval(pollTimer);
+            const btn = document.getElementById("execBtn");
+            btn.disabled = false;
+            btn.textContent = "▶ Exécuter tous les agents";
+
+            if (job.summary) {
+              const s = job.summary;
+              const bar = document.getElementById("metricsBar");
+              bar.style.display = "flex";
+              const stLabel = s.passed ? "✅ PASS" : (s.blocked_by_debugger ? "🛑 Bloqué (vrai bug / env)" : "❌ FAIL");
+              bar.innerHTML = `
+                <div class="kpi"><strong>Statut :</strong> ${stLabel}</div>
+                <div class="kpi"><strong>Score Reviewer :</strong> ${s.review_score ?? "-"}/100</div>
+                <div class="kpi"><strong>Réparations :</strong> ${s.heal_iterations}</div>
+                <div class="kpi"><strong>Tokens Groq :</strong> ${s.total_tokens}</div>
+                <div class="kpi"><strong>Durée :</strong> ${s.duration_s}s</div>
+                <div class="kpi"><strong>Fichier :</strong> <code>${escapeHtml(s.file || "")}</code></div>
+              `;
+            }
+            if (job.error) {
+              document.getElementById("logsBox").innerHTML += `<div class="log-line" style="color:#dc2626;"><strong>[ERREUR]</strong> ${escapeHtml(job.error)}</div>`;
+            }
+            loadRuns();
+          }
+        } catch (err) {
+          console.error(err);
+        }
+      }, 450);
+    }
+
+    async function loadRuns() {
+      const res = await fetch("/api/runs");
+      const rows = await res.json();
+      const body = document.getElementById("runsBody");
+      if (!rows.length) {
+        body.innerHTML = '<tr><td colspan="7" style="color:#64748b;">Aucune exécution enregistrée pour le moment.</td></tr>';
+        return;
+      }
+      body.innerHTML = rows.map((r) => {
+        let pill = '<span class="status-pill st-block">Ignoré</span>';
+        if (r.passed === true) pill = '<span class="status-pill st-pass">PASS</span>';
+        else if (r.blocked_by_debugger) pill = '<span class="status-pill st-block">Bloqué</span>';
+        else if (r.passed === false) pill = '<span class="status-pill st-fail">FAIL</span>';
+
+        return `
+          <tr>
+            <td><strong>${escapeHtml(r.parcours_id)}</strong><br><span style="color:#64748b;font-size:11.5px;">${escapeHtml(r.url || "")}</span></td>
+            <td>${escapeHtml(r.mode || "")}</td>
+            <td>${r.review_score != null ? r.review_score + "/100" : "-"}</td>
+            <td>${pill}</td>
+            <td>${r.heal_iterations ?? 0}</td>
+            <td>${r.total_tokens ?? 0}</td>
+            <td>${r.duration_s ?? "-"}s</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function copyCode() {
+      const text = document.getElementById("codeBox").textContent;
+      navigator.clipboard.writeText(text);
+      const btn = document.getElementById("copyBtn");
+      btn.textContent = "Copié !";
+      setTimeout(() => { btn.textContent = "Copier le code"; }, 1500);
+    }
+
+    renderAgents(null);
+    refreshAll();
+  </script>
+</body>
+</html>

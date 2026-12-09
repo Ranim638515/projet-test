@@ -15,7 +15,9 @@
     "reset:db": "powershell -ExecutionPolicy Bypass -File scripts/reset-db.ps1",
     "extract:context": "node generator/context_extractor.mjs",
     "generate": "python generator/orchestrator.py generate",
+    "run:url": "python generator/orchestrator.py run-url",
     "heal": "python generator/orchestrator.py heal",
+    "ui": "python ui/server.py",
     "eval": "powershell -ExecutionPolicy Bypass -File eval/run_eval.ps1"
   },
   "devDependencies": {

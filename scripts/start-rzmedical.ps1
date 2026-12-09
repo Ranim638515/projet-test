@@ -20,7 +20,7 @@ if ($LASTEXITCODE -ne 0) {
 
 # 2. Lancer backend (:4000) pointant sur la base de test
 $backendDir = Join-Path $AppDir "backend"
-$backendCmd = "`$env:DATABASE_URL='$TestDbUrl'; `$env:CORS_ORIGIN='*'; Set-Location '$backendDir'; npm run dev"
+$backendCmd = "`$env:DATABASE_URL='$TestDbUrl'; `$env:CORS_ORIGIN=''; Set-Location '$backendDir'; npm run dev"
 Start-Process powershell -ArgumentList "-NoExit", "-Command", $backendCmd -WindowStyle Normal
 
 # 3. Lancer admin-panel (:3001)

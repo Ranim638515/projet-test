@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import shutil
 import subprocess
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
+from urllib.parse import urlparse
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
 
@@ -102,6 +104,7 @@ def execute_test(
     app: str,
     *,
     enforce_static: bool = True,
+    base_url_override: str | None = None,
 ) -> ExecutionResult:
     """Exécute les validations statiques puis lance Playwright sur `test_file`."""
     code = test_file.read_text(encoding="utf-8")
@@ -120,6 +123,15 @@ def execute_test(
     project = "generated-admin" if app == "admin" else "generated-web"
     rel_path = test_file.resolve().relative_to(ROOT_DIR.resolve()).as_posix()
 
+    env = os.environ.copy()
+    if base_url_override:
+        parsed = urlparse(base_url_override)
+        origin = f"{parsed.scheme}://{parsed.netloc}" if parsed.netloc else base_url_override
+        if app == "admin":
+            env["ADMIN_URL"] = origin
+        else:
+            env["WEB_URL"] = origin
+
     t0 = time.perf_counter()
     proc = subprocess.run(
         [
@@ -132,6 +144,7 @@ def execute_test(
             "--reporter=json",
         ],
         cwd=ROOT_DIR,
+        env=env,
         capture_output=True,
         text=True,
         encoding="utf-8",
